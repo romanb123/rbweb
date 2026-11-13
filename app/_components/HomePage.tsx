@@ -1232,29 +1232,6 @@ function About({ lang }: { lang: Lang }) {
           <div className="about-right reveal reveal-delay-1">
             <p className="about-text">{t.text1}</p>
             <p className="about-text">{t.text2}</p>
-            <div className="about-highlights">
-              <div className="highlight">
-                <span className="highlight-icon">🎓</span>
-                <div>
-                  <strong>{t.h1_title}</strong>
-                  <span>{t.h1_sub}</span>
-                </div>
-              </div>
-              <div className="highlight">
-                <span className="highlight-icon">💼</span>
-                <div>
-                  <strong>{t.h2_title}</strong>
-                  <span>{t.h2_sub}</span>
-                </div>
-              </div>
-              <div className="highlight">
-                <span className="highlight-icon">🌐</span>
-                <div>
-                  <strong>{t.h3_title}</strong>
-                  <span>{t.h3_sub}</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

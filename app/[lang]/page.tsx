@@ -30,7 +30,18 @@ const META: Record<Lang, { title: string; description: string }> = {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   if (!LANGS.includes(lang as Lang)) return {}
-  return META[lang as Lang]
+  return {
+    ...META[lang as Lang],
+    alternates: {
+      canonical: `https://www.rb-app.com/${lang}`,
+      languages: {
+        'he': 'https://www.rb-app.com/he',
+        'en': 'https://www.rb-app.com/en',
+        'ru': 'https://www.rb-app.com/ru',
+        'th': 'https://www.rb-app.com/th',
+      },
+    },
+  }
 }
 
 export function generateStaticParams() {

@@ -13,15 +13,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!svc || !LANGS.includes(lang)) return {}
   const data = svc.langs[lang as Lang]
   return {
-    title: `${data.title} — Roman Besiakov`,
+    title: `${data.title} — RBapp`,
     description: data.desc,
     alternates: {
-      canonical: `https://rb-app.com/${lang}/services/${service}`,
+      canonical: `https://www.rb-app.com/${lang}/services/${service}`,
     },
     openGraph: {
-      title: `${data.title} — Roman Besiakov`,
+      title: `${data.title} — RBapp`,
       description: data.tagline,
-      url: `https://rb-app.com/${lang}/services/${service}`,
+      url: `https://www.rb-app.com/${lang}/services/${service}`,
     },
   }
 }

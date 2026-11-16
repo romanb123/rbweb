@@ -7,6 +7,7 @@ import CookieBanner from './_components/CookieBanner'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.rb-app.com'),
   title: 'RBapp — בניית אתרים, אפליקציות ופתרונות AI לעסקים',
   description: 'RBapp מספקת פתרונות דיגיטליים מקצה לקצה — אתרים מהירים, אפליקציות מובייל, סוכני AI ואוטומציות חכמות. טכנולוגיה מתקדמת בשירות העסק שלך.',
   keywords: ['בניית אתרים', 'פיתוח אפליקציות', 'פתרונות AI', 'אוטומציות', 'חברת פיתוח', 'web development', 'app development', 'AI solutions', 'React', 'Next.js', 'WordPress', 'Israel'],

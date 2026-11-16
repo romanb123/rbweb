@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: `${post.meta.title} | RBapp`,
     description: post.meta.description,
+    alternates: { canonical: `https://www.rb-app.com/he/blog/${slug}` },
   }
 }
 

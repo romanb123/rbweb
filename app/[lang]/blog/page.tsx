@@ -10,6 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: 'בלוג | RBapp — טיפים לפיתוח אתרים ו-SEO',
     description: 'כתבות ומדריכים על פיתוח אתרים, SEO, מהירות אתרים ועוד — מאת מפתח Full-Stack עם ניסיון בישראל.',
+    alternates: { canonical: 'https://www.rb-app.com/he/blog' },
   }
 }
 

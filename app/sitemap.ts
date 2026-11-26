@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 
 export const runtime = 'edge'
 
-const BASE = 'https://rb-app.com'
+const BASE = 'https://www.rb-app.com'
 const LANGS = ['he', 'en', 'ru', 'th']
 const SERVICES = ['web-development', 'app-development', 'seo', 'google-ads', 'ai-agents']
 const BLOG_POSTS = [
@@ -11,6 +11,8 @@ const BLOG_POSTS = [
   'website-timeline',
   'slow-website-fixes',
   'business-website-essentials',
+  'website-accessibility',
+  'privacy-policy-cookies',
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

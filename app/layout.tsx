@@ -10,20 +10,14 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.rb-app.com'),
   title: 'RBapp — בניית אתרים, אפליקציות ופתרונות AI לעסקים',
   description: 'RBapp מספקת פתרונות דיגיטליים מקצה לקצה — אתרים מהירים, אפליקציות מובייל, סוכני AI ואוטומציות חכמות. טכנולוגיה מתקדמת בשירות העסק שלך.',
-  keywords: ['בניית אתרים', 'פיתוח אפליקציות', 'פתרונות AI', 'אוטומציות', 'חברת פיתוח', 'web development', 'app development', 'AI solutions', 'React', 'Next.js', 'WordPress', 'Israel'],
   icons: { icon: '/favicon.svg' },
   openGraph: {
-    title: 'RBapp — בניית אתרים, אפליקציות ופתרונות AI לעסקים',
-    description: 'RBapp מספקת פתרונות דיגיטליים מקצה לקצה — אתרים מהירים, אפליקציות מובייל, סוכני AI ואוטומציות חכמות.',
-    url: 'https://www.rb-app.com',
     siteName: 'RBapp',
     images: [{ url: 'https://www.rb-app.com/og-image.png', width: 1200, height: 630, alt: 'RBapp — בניית אתרים, אפליקציות ופתרונות AI' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RBapp — בניית אתרים, אפליקציות ופתרונות AI לעסקים',
-    description: 'RBapp מספקת פתרונות דיגיטליים מקצה לקצה — אתרים מהירים, אפליקציות מובייל, סוכני AI ואוטומציות חכמות.',
     images: ['https://www.rb-app.com/og-image.png'],
   },
 }

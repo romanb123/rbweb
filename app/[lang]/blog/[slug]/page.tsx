@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import BlogPost from '../../../_components/BlogPost'
 import { HE_POSTS } from '../../../../content/blog/registry'
+import { buildAlternates, OG_LOCALE } from '../../../../lib/seo'
 
 export const runtime = 'edge'
 
@@ -43,10 +44,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { slug } = await params
   const post = await getPost(slug)
   if (!post) return {}
+  const title = `${post.meta.title} | RBapp`
+  const description = post.meta.description
+  const alt = buildAlternates('he', `/blog/${slug}`, ['he'])
   return {
-    title: `${post.meta.title} | RBapp`,
-    description: post.meta.description,
-    alternates: { canonical: `https://www.rb-app.com/he/blog/${slug}` },
+    title,
+    description,
+    alternates: alt,
+    openGraph: { url: alt.canonical, title, description, locale: OG_LOCALE['he'] },
+    twitter: { card: 'summary_large_image', title, description },
   }
 }
 

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import HomePage from '../_components/HomePage'
+import { buildAlternates, OG_LOCALE, type Locale } from '../../lib/seo'
 
 export const runtime = 'edge'
 
@@ -30,17 +31,14 @@ const META: Record<Lang, { title: string; description: string }> = {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   if (!LANGS.includes(lang as Lang)) return {}
+  const t = META[lang as Lang]
+  const alt = buildAlternates(lang as Locale)
   return {
-    ...META[lang as Lang],
-    alternates: {
-      canonical: `https://www.rb-app.com/${lang}`,
-      languages: {
-        'he': 'https://www.rb-app.com/he',
-        'en': 'https://www.rb-app.com/en',
-        'ru': 'https://www.rb-app.com/ru',
-        'th': 'https://www.rb-app.com/th',
-      },
-    },
+    title: t.title,
+    description: t.description,
+    alternates: alt,
+    openGraph: { url: alt.canonical, title: t.title, description: t.description, locale: OG_LOCALE[lang as Locale] },
+    twitter: { card: 'summary_large_image', title: t.title, description: t.description },
   }
 }
 

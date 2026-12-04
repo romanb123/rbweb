@@ -1,37 +1,45 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { SITE_URL, LOCALES } from '../lib/seo'
 
 export const runtime = 'edge'
 
-const BASE = 'https://www.rb-app.com'
-const LANGS = ['he', 'en', 'ru', 'th']
-const SERVICES = ['web-development', 'app-development', 'seo', 'google-ads', 'ai-agents']
-const BLOG_POSTS = [
-  'website-cost-2026',
-  'wordpress-vs-nextjs',
-  'website-timeline',
-  'slow-website-fixes',
-  'business-website-essentials',
-  'website-accessibility',
-  'privacy-policy-cookies',
+const PAGES = [
+  { path: '', updated: '2026-12-04' },
+  { path: '/services/web-development', updated: '2026-12-04' },
+  { path: '/services/app-development', updated: '2026-12-04' },
+  { path: '/services/seo', updated: '2026-12-04' },
+  { path: '/services/google-ads', updated: '2026-12-04' },
+  { path: '/services/ai-agents', updated: '2026-12-04' },
+]
+
+const BLOG_HE = [
+  { slug: 'website-cost-2026', updated: '2026-11-01' },
+  { slug: 'wordpress-vs-nextjs', updated: '2026-11-01' },
+  { slug: 'website-timeline', updated: '2026-11-01' },
+  { slug: 'slow-website-fixes', updated: '2026-11-01' },
+  { slug: 'business-website-essentials', updated: '2026-11-01' },
+  { slug: 'website-accessibility', updated: '2026-11-20' },
+  { slug: 'privacy-policy-cookies', updated: '2026-11-20' },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-  const urls: MetadataRoute.Sitemap = [
-    { url: BASE, lastModified: now, changeFrequency: 'weekly', priority: 1 },
+  const multi = PAGES.flatMap(p =>
+    LOCALES.map(l => ({
+      url: `${SITE_URL}/${l}${p.path}`,
+      lastModified: new Date(p.updated),
+      alternates: {
+        languages: Object.fromEntries(LOCALES.map(x => [x, `${SITE_URL}/${x}${p.path}`])),
+      },
+    }))
+  )
+
+  const blog: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/he/blog`, lastModified: new Date('2026-12-04') },
+    ...BLOG_HE.map(b => ({
+      url: `${SITE_URL}/he/blog/${b.slug}`,
+      lastModified: new Date(b.updated),
+    })),
   ]
 
-  for (const lang of LANGS) {
-    urls.push({ url: `${BASE}/${lang}`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 })
-    for (const slug of SERVICES) {
-      urls.push({ url: `${BASE}/${lang}/services/${slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 })
-    }
-  }
-
-  urls.push({ url: `${BASE}/he/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 })
-  for (const slug of BLOG_POSTS) {
-    urls.push({ url: `${BASE}/he/blog/${slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 })
-  }
-
-  return urls
+  return [...multi, ...blog]
 }

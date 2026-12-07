@@ -8,6 +8,13 @@ const nextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   async redirects() {
     return [
+      // Redirect apex domain to www (fixes non-www crawl/canonical issues in GSC)
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'rb-app.com' }],
+        destination: 'https://www.rb-app.com/:path*',
+        permanent: true,
+      },
       { source: '/', destination: '/he', permanent: true },
       {
         source: '/:locale(he|en|ru|th)/services/websites',

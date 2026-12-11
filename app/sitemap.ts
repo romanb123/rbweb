@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { SITE_URL, LOCALES } from '../lib/seo'
+import { SITE_URL } from '../lib/seo'
 
 export const runtime = 'edge'
 
@@ -23,23 +23,18 @@ const BLOG_HE = [
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const multi = PAGES.flatMap(p =>
-    LOCALES.map(l => ({
-      url: `${SITE_URL}/${l}${p.path}`,
-      lastModified: new Date(p.updated),
-      alternates: {
-        languages: Object.fromEntries(LOCALES.map(x => [x, `${SITE_URL}/${x}${p.path}`])),
-      },
-    }))
-  )
+  const pages = PAGES.map(p => ({
+    url: `${SITE_URL}${p.path}`,
+    lastModified: new Date(p.updated),
+  }))
 
   const blog: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/he/blog`, lastModified: new Date('2026-12-04') },
+    { url: `${SITE_URL}/blog`, lastModified: new Date('2026-12-04') },
     ...BLOG_HE.map(b => ({
-      url: `${SITE_URL}/he/blog/${b.slug}`,
+      url: `${SITE_URL}/blog/${b.slug}`,
       lastModified: new Date(b.updated),
     })),
   ]
 
-  return [...multi, ...blog]
+  return [...pages, ...blog]
 }

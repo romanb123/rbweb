@@ -8,19 +8,25 @@ const nextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   async redirects() {
     return [
-      // Redirect apex domain to www (fixes non-www crawl/canonical issues in GSC)
+      // apex → www
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'rb-app.com' }],
         destination: 'https://www.rb-app.com/:path*',
         permanent: true,
       },
-      { source: '/', destination: '/he', permanent: true },
-      {
-        source: '/:locale(he|en|ru|th)/services/websites',
-        destination: '/:locale/services/web-development',
-        permanent: true,
-      },
+      // /he/* → /* (301 for old URLs)
+      { source: '/he', destination: '/', permanent: true },
+      { source: '/he/services/:service', destination: '/services/:service', permanent: true },
+      { source: '/he/blog/:slug', destination: '/blog/:slug', permanent: true },
+      { source: '/he/blog', destination: '/blog', permanent: true },
+      // en/ru/th → Hebrew equivalent
+      { source: '/:lang(en|ru|th)/services/:service', destination: '/services/:service', permanent: true },
+      { source: '/:lang(en|ru|th)/blog/:slug', destination: '/blog/:slug', permanent: true },
+      { source: '/:lang(en|ru|th)/blog', destination: '/blog', permanent: true },
+      { source: '/:lang(en|ru|th)', destination: '/', permanent: true },
+      // old slug
+      { source: '/services/websites', destination: '/services/web-development', permanent: true },
     ]
   },
 }

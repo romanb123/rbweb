@@ -773,7 +773,7 @@ function Nav({ lang, onChangeLang }: { lang: Lang; onChangeLang: (l: Lang) => vo
           <a href="#projects">{t.projects}</a>
           <a href="#about">{t.about}</a>
           {lang === 'he' && (
-            <a href="/he/blog">בלוג</a>
+            <a href="/blog">בלוג</a>
           )}
           <select
             className="lang-select"
@@ -831,7 +831,7 @@ function Nav({ lang, onChangeLang }: { lang: Lang; onChangeLang: (l: Lang) => vo
       <a href="#projects" className="nav-mobile-link" onClick={closeMenu}>{t.projects}</a>
       <a href="#about" className="nav-mobile-link" onClick={closeMenu}>{t.about}</a>
       {lang === 'he' && (
-        <a href="/he/blog" className="nav-mobile-link" onClick={closeMenu}>בלוג</a>
+        <a href="/blog" className="nav-mobile-link" onClick={closeMenu}>בלוג</a>
       )}
       <div style={{ padding: '16px 0', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
         <select

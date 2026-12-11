@@ -17,7 +17,7 @@ export default function BlogPost({ meta, children }: Props) {
     <div className="blog-post-page">
       <SiteNav />
       <div className="blog-post-back-wrap">
-        <Link href="/he/blog" className="blog-nav-back">&#8592; חזרה לבלוג</Link>
+        <Link href="/blog" className="blog-nav-back">&#8592; חזרה לבלוג</Link>
       </div>
 
       <header className="blog-post-header">

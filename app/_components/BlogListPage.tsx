@@ -24,7 +24,7 @@ export default function BlogListPage() {
 
       <div className="blog-posts-list">
         {HE_POSTS.map((post, i) => (
-          <Link key={post.slug} href={`/he/blog/${post.slug}`} className="blog-post-row">
+          <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-post-row">
             <div className="blog-post-row-num">
               {String(i + 1).padStart(2, '0')}
             </div>

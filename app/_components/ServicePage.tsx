@@ -540,7 +540,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
             </div>
             <a href={`/${lang}#projects`}>{NAV_LABELS[lang].projects}</a>
             <a href={`/${lang}#about`}>{NAV_LABELS[lang].about}</a>
-            {lang === 'he' && <a href="/he/blog">בלוג</a>}
+            {lang === 'he' && <a href="/blog">בלוג</a>}
             <a href={`/${lang}#contact`} className="nav-cta">{NAV_LABELS[lang].contact}</a>
           </div>
           <button
@@ -571,7 +571,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
         </div>
         <a href={`/${lang}#projects`} className="nav-mobile-link" onClick={closeMenu}>{NAV_LABELS[lang].projects}</a>
         <a href={`/${lang}#about`} className="nav-mobile-link" onClick={closeMenu}>{NAV_LABELS[lang].about}</a>
-        {lang === 'he' && <a href="/he/blog" className="nav-mobile-link" onClick={closeMenu}>בלוג</a>}
+        {lang === 'he' && <a href="/blog" className="nav-mobile-link" onClick={closeMenu}>בלוג</a>}
         <a href={`/${lang}#contact`} className="nav-mobile-link nav-cta-mobile" onClick={closeMenu}>{NAV_LABELS[lang].contact}</a>
       </div>
 

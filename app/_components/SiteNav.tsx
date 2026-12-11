@@ -10,7 +10,7 @@ const SERVICE_ITEMS = [
   { num: '05', title: 'סוכני AI לעסקים',       slug: 'ai-agents' },
 ]
 
-export default function SiteNav({ basePath = '/he' }: { basePath?: string }) {
+export default function SiteNav({ basePath = '/' }: { basePath?: string }) {
   const [servicesOpen, setServicesOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
@@ -44,7 +44,7 @@ export default function SiteNav({ basePath = '/he' }: { basePath?: string }) {
                   {SERVICE_ITEMS.map(s => (
                     <a
                       key={s.num}
-                      href={`/he/services/${s.slug}`}
+                      href={`/services/${s.slug}`}
                       className="nav-dropdown-item"
                     >
                       <span className="nav-dropdown-num">{s.num}</span>
@@ -56,7 +56,7 @@ export default function SiteNav({ basePath = '/he' }: { basePath?: string }) {
             </div>
             <a href={`${basePath}#projects`}>פרויקטים</a>
             <a href={`${basePath}#about`}>אודות</a>
-            <a href="/he/blog">בלוג</a>
+            <a href="/blog">בלוג</a>
             <a href={`${basePath}#contact`} className="nav-cta">צור קשר ↗</a>
           </div>
 
@@ -87,7 +87,7 @@ export default function SiteNav({ basePath = '/he' }: { basePath?: string }) {
             {SERVICE_ITEMS.map(s => (
               <a
                 key={s.num}
-                href={`/he/services/${s.slug}`}
+                href={`/services/${s.slug}`}
                 className="nav-mobile-service-item"
                 onClick={closeMenu}
               >
@@ -100,7 +100,7 @@ export default function SiteNav({ basePath = '/he' }: { basePath?: string }) {
 
         <a href={`${basePath}#projects`} className="nav-mobile-link" onClick={closeMenu}>פרויקטים</a>
         <a href={`${basePath}#about`} className="nav-mobile-link" onClick={closeMenu}>אודות</a>
-        <a href="/he/blog" className="nav-mobile-link" onClick={closeMenu}>בלוג</a>
+        <a href="/blog" className="nav-mobile-link" onClick={closeMenu}>בלוג</a>
         <a href={`${basePath}#contact`} className="nav-mobile-link nav-cta-mobile" onClick={closeMenu}>צור קשר ↗</a>
       </div>
     </>

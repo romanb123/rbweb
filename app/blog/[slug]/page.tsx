@@ -33,6 +33,9 @@ async function getPost(slug: string) {
     case 'privacy-policy-cookies':
       Content = (await import('../../../content/blog/he/privacy-policy-cookies.mdx')).default
       break
+    case 'whatsapp-bot-auto-parts':
+      Content = (await import('../../../content/blog/he/whatsapp-bot-auto-parts.mdx')).default
+      break
     default:
       return null
   }

@@ -14,6 +14,16 @@ const nextConfig = {
         destination: 'https://www.rb-app.com/:path*',
         permanent: true,
       },
+      {
+        source: '/he',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/he/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
     ]
   },
 }

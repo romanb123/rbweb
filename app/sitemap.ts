@@ -20,6 +20,7 @@ const BLOG_HE = [
   { slug: 'business-website-essentials', updated: '2026-12-11' },
   { slug: 'website-accessibility', updated: '2026-12-11' },
   { slug: 'privacy-policy-cookies', updated: '2026-12-11' },
+  { slug: 'whatsapp-bot-auto-parts', updated: '2026-12-12' },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -29,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const blog: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/blog`, lastModified: new Date('2026-12-04') },
+    { url: `${SITE_URL}/blog`, lastModified: new Date('2026-12-14') },
     ...BLOG_HE.map(b => ({
       url: `${SITE_URL}/blog/${b.slug}`,
       lastModified: new Date(b.updated),

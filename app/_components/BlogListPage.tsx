@@ -49,7 +49,7 @@ export default function BlogListPage() {
 
       <div className="blog-cta-strip">
         <p>רוצה אתר מקצועי?</p>
-        <Link href="/he#contact" className="blog-cta-btn">דבר איתי</Link>
+        <Link href="/#contact" className="blog-cta-btn">דבר איתי</Link>
       </div>
     </div>
   )

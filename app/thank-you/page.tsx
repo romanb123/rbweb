@@ -24,7 +24,7 @@ export default function ThankYouPage() {
         <p style={{ color: '#888', fontSize: 16, lineHeight: 1.7, maxWidth: 420, margin: '0 auto 40px' }}>
           קיבלתי את פנייתך ואחזור אליך בהקדם, בדרך כלל תוך 24 שעות.
         </p>
-        <Link href="/he" style={{ display: 'inline-block', background: '#c8ff00', color: '#000', fontWeight: 700, fontSize: 15, padding: '14px 32px', borderRadius: '4px', textDecoration: 'none' }}>
+        <Link href="/" style={{ display: 'inline-block', background: '#c8ff00', color: '#000', fontWeight: 700, fontSize: 15, padding: '14px 32px', borderRadius: '4px', textDecoration: 'none' }}>
           חזרה לאתר
         </Link>
       </div>

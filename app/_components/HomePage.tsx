@@ -760,7 +760,7 @@ function Nav({ lang, onChangeLang }: { lang: Lang; onChangeLang: (l: Lang) => vo
                 {serviceItems.map(s => (
                   <a
                     key={s.num}
-                    href={`/${lang}/services/${SERVICE_SLUG_MAP[s.num as keyof typeof SERVICE_SLUG_MAP]}`}
+                    href={`/services/${SERVICE_SLUG_MAP[s.num as keyof typeof SERVICE_SLUG_MAP]}`}
                     className="nav-dropdown-item"
                   >
                     <span className="nav-dropdown-num">{s.num}</span>
@@ -817,7 +817,7 @@ function Nav({ lang, onChangeLang }: { lang: Lang; onChangeLang: (l: Lang) => vo
           {serviceItems.map(s => (
             <a
               key={s.num}
-              href={`/${lang}/services/${SERVICE_SLUG_MAP[s.num as keyof typeof SERVICE_SLUG_MAP]}`}
+              href={`/services/${SERVICE_SLUG_MAP[s.num as keyof typeof SERVICE_SLUG_MAP]}`}
               className="nav-mobile-service-item"
               onClick={closeMenu}
             >
@@ -924,7 +924,7 @@ function Services({ lang }: { lang: Lang }) {
           {t.items.map((s, i) => (
             <a
               key={s.num}
-              href={`/${lang}/services/${SERVICE_SLUG_MAP[s.num]}`}
+              href={`/services/${SERVICE_SLUG_MAP[s.num]}`}
               className={`service-card reveal reveal-delay-${i + 1}`}
               style={{ textDecoration: 'none', display: 'block', cursor: 'pointer' }}
             >

@@ -510,7 +510,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
       {/* NAV */}
       <nav className={`nav${scrolled ? ' nav--scrolled' : ''}`}>
         <div className="nav-inner">
-          <a href={`/${lang}`} className="nav-brand">
+          <a href="/" className="nav-brand">
             <div className="logo-mark" style={{ width: 38, height: 38 }}><span>RB</span></div>
             <span className="nav-brand-text">RBapp</span>
           </a>
@@ -520,7 +520,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
             >
-              <a href={`/${lang}#services`} className="nav-dropdown-trigger">
+              <a href="/#services" className="nav-dropdown-trigger">
                 {NAV_LABELS[lang].services} <span className="nav-caret" aria-hidden="true">▾</span>
               </a>
               {servicesOpen && (
@@ -528,7 +528,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
                   {SERVICE_NAV_ITEMS[lang].map(s => (
                     <a
                       key={s.slug}
-                      href={`/${lang}/services/${s.slug}`}
+                      href={`/services/${s.slug}`}
                       className="nav-dropdown-item"
                     >
                       <span className="nav-dropdown-num">{s.num}</span>
@@ -538,10 +538,10 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
                 </div>
               )}
             </div>
-            <a href={`/${lang}#projects`}>{NAV_LABELS[lang].projects}</a>
-            <a href={`/${lang}#about`}>{NAV_LABELS[lang].about}</a>
-            {lang === 'he' && <a href="/blog">בלוג</a>}
-            <a href={`/${lang}#contact`} className="nav-cta">{NAV_LABELS[lang].contact}</a>
+            <a href="/#projects">{NAV_LABELS[lang].projects}</a>
+            <a href="/#about">{NAV_LABELS[lang].about}</a>
+            <a href="/blog">בלוג</a>
+            <a href="/#contact" className="nav-cta">{NAV_LABELS[lang].contact}</a>
           </div>
           <button
             className={`nav-hamburger${menuOpen ? ' open' : ''}`}
@@ -562,17 +562,17 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
           </div>
           <div className="nav-mobile-services-list">
             {SERVICE_NAV_ITEMS[lang].map(s => (
-              <a key={s.slug} href={`/${lang}/services/${s.slug}`} className="nav-mobile-service-item" onClick={closeMenu}>
+              <a key={s.slug} href={`/services/${s.slug}`} className="nav-mobile-service-item" onClick={closeMenu}>
                 <span className="nav-dropdown-num">{s.num}</span>
                 {s.title}
               </a>
             ))}
           </div>
         </div>
-        <a href={`/${lang}#projects`} className="nav-mobile-link" onClick={closeMenu}>{NAV_LABELS[lang].projects}</a>
-        <a href={`/${lang}#about`} className="nav-mobile-link" onClick={closeMenu}>{NAV_LABELS[lang].about}</a>
-        {lang === 'he' && <a href="/blog" className="nav-mobile-link" onClick={closeMenu}>בלוג</a>}
-        <a href={`/${lang}#contact`} className="nav-mobile-link nav-cta-mobile" onClick={closeMenu}>{NAV_LABELS[lang].contact}</a>
+        <a href="/#projects" className="nav-mobile-link" onClick={closeMenu}>{NAV_LABELS[lang].projects}</a>
+        <a href="/#about" className="nav-mobile-link" onClick={closeMenu}>{NAV_LABELS[lang].about}</a>
+        <a href="/blog" className="nav-mobile-link" onClick={closeMenu}>בלוג</a>
+        <a href="/#contact" className="nav-mobile-link nav-cta-mobile" onClick={closeMenu}>{NAV_LABELS[lang].contact}</a>
       </div>
 
       {/* HERO */}
@@ -585,8 +585,8 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
           <p style={styles.heroTagline}>{data.tagline}</p>
           <p style={styles.heroDesc}>{data.desc}</p>
           <div style={styles.heroBtns}>
-            <a href={`/${lang}#contact`} style={styles.btnPrimary}>{START_LABEL[lang]} →</a>
-            <a href={`/${lang}#services`} style={styles.btnSecondary}>{BACK_LABEL[lang]}</a>
+            <a href="/#contact" style={styles.btnPrimary}>{START_LABEL[lang]} →</a>
+            <a href="/#services" style={styles.btnSecondary}>{BACK_LABEL[lang]}</a>
           </div>
         </div>
       </section>
@@ -709,7 +709,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
           <div style={styles.container}>
             <h2 style={styles.ctaTitle}>{data.cta_title}</h2>
             <p style={styles.ctaSub}>{data.cta_sub}</p>
-            <a href={`/${lang}#contact`} style={styles.btnPrimary}>{START_LABEL[lang]} →</a>
+            <a href="/#contact" style={styles.btnPrimary}>{START_LABEL[lang]} →</a>
           </div>
         </section>
       </RevealSection>
@@ -717,7 +717,7 @@ export default function ServicePage({ lang, slug }: { lang: Lang; slug: ServiceS
       {/* FOOTER */}
       <footer style={styles.footer}>
         <span>© 2026 Roman Besiakov · </span>
-        <a href={`/${lang}`} style={{ color: '#c8ff00', textDecoration: 'none' }}>rb-app.com</a>
+        <a href="/" style={{ color: '#c8ff00', textDecoration: 'none' }}>rb-app.com</a>
       </footer>
     </div>
   )
